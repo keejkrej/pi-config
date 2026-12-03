@@ -6,7 +6,7 @@ Portable config for [pi](https://pi.dev), mirrored into `~/.pi/agent/`.
 
 | File | Purpose | Copy to |
 | --- | --- | --- |
-| `mcp.json` | MCP servers (paper via local `paper mcp`; ambient over local HTTP; mobbin through `mcp-remote`, which owns the OAuth login; browse via local `browse mcp`) | `~/.pi/agent/mcp.json` |
+| `mcp.json` | MCP servers (paper via local `paper mcp`; ambient via local `ambient mcp`; mobbin through `mcp-remote`, which owns the OAuth login; browse via local `browse mcp`) | `~/.pi/agent/mcp.json` |
 | `AGENTS.md` | Ambient memory and primary-session orchestration instructions | `~/.pi/agent/AGENTS.md` |
 | `agents/worker.md` | Implementation and command execution role | `~/.pi/agent/agents/worker.md` |
 | `agents/scout.md` | Read-only file research role | `~/.pi/agent/agents/scout.md` |
@@ -28,6 +28,8 @@ is pinned to the installed version. Then sign in to your providers in pi.
 
 The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`;
 add that directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
+The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
+`ambient` on `PATH`.
 The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
 (on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
 `mobbin` runs through [`mcp-remote`](https://github.com/geelen/mcp-remote). The first time pi starts
@@ -45,8 +47,8 @@ Use `/codex-ultrafast` in Pi to toggle it. The server decides which tier actuall
 
 ## Ambient memory
 
-The `ambient` server is the MCP endpoint inside the running [Ambient](https://alexandria.so)
-desktop app (`http://127.0.0.1:8765/mcp`); its tools are unavailable when the app is closed.
+The `ambient` server is stdio via `ambient mcp` and requires [Ambient](https://alexandria.so)
+Desktop (Rune) running with `ambient` on `PATH`; its tools are unavailable when the app is closed.
 The memory tools (`memory_search`, `memory_show`, `memory_save`, `activity_search`,
 `activity_show`) are declared directly; the rest load through `tool_search`.
 
