@@ -7,7 +7,8 @@
       "description": "Paper: read and edit Paper design files, pages, nodes, styles, and tokens (requires Paper Desktop running)"
     },
     "ambient": {
-      "url": "http://127.0.0.1:8765/mcp",
+      "command": "ambient",
+      "args": ["mcp"],
       "description": "Ambient: my private memory of projects, people, decisions and recurring workflows, recent activity and redacted capture. Search it before work on my projects; save durable facts with memory_save.",
       "exposure": "deferred",
       "toolExposure": {
